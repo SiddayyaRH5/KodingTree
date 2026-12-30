@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <title>Manage Courses | Koding Tree</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="admin-body">
+  <header class="admin-top">
+    <a class="brand inverse" href="/admin">
+      <img class="brand-logo" src="/img/logo.png" alt="Koding Tree – Software Training &amp; Placement Institute" width="1207" height="295">
+    </a>
+    <form th:action="@{/logout}" method="post">
+      <button class="button secondary button-sm" type="submit">Logout</button>
+    </form>
+  </header>
+
+  <main class="admin-wrap">
+    <aside class="admin-nav">
+      <a href="/admin">Overview</a>
+      <a class="active" href="/admin/courses">Manage courses</a>
+      <a href="/admin/placements">Placements</a>
+      <a href="/admin/trainers">Trainers &amp; Staff</a>
+      <a href="/admin/enquiries">Enquiries</a>
+      <a href="/">View website ↗</a>
+    </aside>
+
+    <section class="admin-content">
+      <span class="eyebrow">CONTENT MANAGEMENT</span>
+      <h1>Manage courses</h1>
+      <p style="color:var(--muted);margin-bottom:22px;">Edit course information and syllabus content displayed on the public website.</p>
+
+      <div th:if="${param.saved}" class="success">✓ Course changes have been saved and published.</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Course Title</th>
+              <th>Duration</th>
+              <th>Projects</th>
+              <th>Visibility</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="c:${courses}">
+              <td><b th:text="${c.title}"></b></td>
+              <td th:text="${c.duration}"></td>
+              <td th:text="${c.projects}"></td>
+              <td>
+                <span class="status-pill" th:classappend="${c.active ? 'status-CLOSED' : 'status-NEW'}" th:text="${c.active ? 'PUBLIC' : 'HIDDEN'}"></span>
+              </td>
+              <td><a class="text-link" th:href="@{'/admin/courses/'+${c.id}+'/edit'}">Edit course →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+<script src="/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <title>About Koding Tree</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <style>
+    .about-hero { padding: 48px 0 40px; }
+    .about-body { padding: 44px 0 56px; }
+    .about-body h2 { font-size: 26px; margin: 0 0 14px; }
+    .about-intro { margin: 0 0 24px; max-width: 76ch; color: var(--muted); font-size: 15.5px; line-height: 1.75; }
+
+    /* Mission and Vision share equal columns; Promise spans both */
+    .mvp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 44px; }
+    .mvp article { border: 1px solid var(--line); border-top: 4px solid var(--green); border-radius: var(--radius-md); padding: 22px 26px; }
+    .mvp h3 { margin: 0 0 10px; font-size: 19px; }
+    .mvp p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+    .mvp p + p { margin-top: 10px; }
+    .mvp .promise { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; background: var(--navy); border: 0; padding: 20px 26px; }
+    .mvp .promise h3 { color: #BBF7D0; margin: 0; }
+    .mvp .promise p { color: #fff; font: 700 clamp(17px, 2.2vw, 23px)/1.4 'Plus Jakarta Sans', sans-serif; }
+
+    .founder { display: grid; grid-template-columns: 320px 1fr; gap: 36px; align-items: start; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-md); }
+    .founder figure { margin: 0; background: var(--navy); border-radius: var(--radius-md); overflow: hidden; }
+    .founder figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top center; }
+    .founder figcaption { padding: 16px 18px; text-align: center; color: #BBF7D0; font-size: 13.5px; }
+    .founder figcaption b { display: block; color: #fff; font: 800 19px 'Plus Jakarta Sans', sans-serif; }
+    .founder-linkedin-btn { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; padding: 11px; border-radius: 10px; background: #0A66C2; color: #fff; font-weight: 600; font-size: 14px; }
+    .founder-linkedin-btn:hover { background: #004182; }
+    .founder-bio p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+    .founder-bio p:last-child { margin-bottom: 0; }
+    .founder-more { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 22px; }
+    .founder-more h3 { margin: 0 0 12px; font-size: 18px; }
+    .founder-more ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 36px; margin: 0; padding-left: 18px; font-size: 14px; }
+    .founder-more li::marker { color: var(--green); }
+    .founder-tagline { margin: 20px 0 0; padding: 14px 18px; border-radius: 10px; background: var(--mint); color: var(--green-dark); font-weight: 700; text-align: center; }
+    .founder-tagline span { display: block; color: var(--ink); font-weight: 500; font-size: 13.5px; margin-top: 2px; }
+
+    @media (max-width: 860px) {
+      .mvp, .founder, .founder-more ul { grid-template-columns: 1fr; }
+      .founder { padding: 18px; gap: 22px; }
+      .founder-photo { width: 100%; max-width: 340px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main>
+  <section class="page-hero about-hero">
+    <div class="container">
+      <span class="eyebrow">ABOUT KODING TREE</span>
+      <h1>Transforming students into <em>job-ready IT professionals.</em></h1>
+      <p>Through practical training, real projects, freelancing exposure and dedicated placement support in Bengaluru.</p>
+    </div>
+  </section>
+
+  <section class="about-body container">
+    <h2>Who we are</h2>
+    <p class="about-intro">Koding Tree is a software training platform designed to bridge the gap between students and the IT industry. Our goal is to equip learners with practical skills, real-world knowledge and industry-ready experience.</p>
+
+    <div class="mvp">
+      <article>
+        <h3>Our Mission</h3>
+        <p>To transform aspiring individuals into industry-ready IT professionals through high-quality technical training, hands-on practical experience, real-time projects, professional development, and dedicated placement support.</p>
+        <p>We are committed to bridging the gap between academic education and industry expectations while creating meaningful career opportunities for every deserving student.</p>
+      </article>
+      <article>
+        <h3>Our Vision</h3>
+        <p>To empower and transform 1,00,000 students into successful IT professionals over the next 10 years and establish Koding Tree as one of India's most trusted and leading Software Training and Placement Institutes.</p>
+      </article>
+      <article class="promise">
+        <h3>Our Promise</h3>
+        <p>Walk In With a Dream. Walk Out With an Offer.</p>
+      </article>
+    </div>
+
+    <h2>Founder &amp; CEO</h2>
+    <div class="founder">
+      <div class="founder-photo">
+        <figure>
+          <img src="/img/trainers/sandeep.jpg" alt="Mr. Sandeep K C, Founder and CEO of Koding Tree" width="560" height="700">
+          <figcaption><b>Mr. Sandeep K C</b>Founder &amp; CEO, Koding Tree</figcaption>
+        </figure>
+        <a class="founder-linkedin-btn" href="https://www.linkedin.com/in/sandeep-k-c-630178120/" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          Connect on LinkedIn
+        </a>
+      </div>
+      <div class="founder-bio">
+        <p>Mr. Sandeep K C is a seasoned IT professional, entrepreneur and industry mentor with <strong>17+ years of experience</strong> in the software industry. Throughout his professional journey, he has been associated with leading multinational organizations, including IBM, Dell, Wipro, GWG Tek Systems and Capgemini, gaining extensive exposure to enterprise-level technology, software development and industry practices.</p>
+        <p>As the Founder and CEO of Koding Tree, Sandeep is passionate about transforming aspiring individuals into skilled, confident and industry-ready IT professionals. With a strong understanding of industry expectations and evolving technology trends, he leads the organization's vision of delivering practical, career-focused training that bridges the gap between academic education and real-world IT requirements.</p>
+        <p>Having mentored thousands of students and professionals from both IT and non-IT backgrounds, he strongly believes that the right guidance, practical exposure and consistent mentorship can transform careers. His leadership focuses on empowering students through real-time project experience, professional development, interview preparation and placement-oriented learning.</p>
+        <p>Beyond technical training, his mission is to build a learning ecosystem where individuals develop the confidence, skills and mindset required to succeed in the competitive IT industry.</p>
+      </div>
+      <div class="founder-more">
+        <h3>Key Achievements</h3>
+        <ul>
+          <li><strong>17+ Years</strong> of professional experience in the IT industry.</li>
+          <li><strong>16,000+ Students</strong> trained and supported in building their IT careers.</li>
+          <li>Professional experience across leading organizations including IBM, Dell, Wipro, GWG Tek Systems and Capgemini.</li>
+          <li>Extensive experience in industry-oriented training, real-time projects and career mentorship.</li>
+          <li>Successfully guided students from non-IT backgrounds towards rewarding IT careers.</li>
+          <li>Driving industry-focused education and career transformation through Koding Tree.</li>
+        </ul>
+        <p class="founder-tagline">Empowering Talent. Transforming Careers. Building the Future of IT.<span>Join Koding Tree and take the next step towards a successful IT career.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" th:if="${!#lists.isEmpty(staff)}">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">OUR TEAM</span>
+        <h2>The people behind <em>Koding Tree.</em></h2>
+      </div>
+      <p>Counsellors, coordinators and support staff who help you from enquiry to placement.</p>
+    </div>
+    <div th:replace="~{fragments :: faculty(${staff})}"></div>
+  </section>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script src="/js/tree3d.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

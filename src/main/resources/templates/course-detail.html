@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <title th:text="${course.title}+' | Koding Tree'"></title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <a class="text-link" href="/courses" style="margin-bottom:18px;">← Back to all courses</a><br>
+      <span class="eyebrow">KODING TREE PROGRAM</span>
+      <h1 th:text="${course.title}"></h1>
+      <p th:text="${course.summary}"></p>
+      <div class="actions">
+        <a class="button" href="/contact">Enquire about this course →</a>
+        <a class="button secondary" href="/contact">Download / Request Brochure</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container detail-layout">
+    <div>
+      <h2>Course overview</h2>
+      <div class="course-meta" style="margin-bottom:32px;">
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span th:text="'Duration: '+${course.duration}"></span>
+        </span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span th:text="'Projects: '+${course.projects}"></span>
+        </span>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span th:text="'Support: '+${course.support}"></span>
+        </span>
+      </div>
+
+      <h2>Curriculum &amp; modules</h2>
+      <div id="structured-syllabus" class="syllabus-modules"></div>
+      <pre id="raw-syllabus" class="syllabus-raw" th:text="${course.syllabus}"></pre>
+      <p class="note">For the latest batch schedule, exact module coverage and fees, please confirm directly with Koding Tree.</p>
+    </div>
+
+    <aside class="enquire-box">
+      <span class="eyebrow" style="margin-bottom:12px;">NEXT BATCH</span>
+      <h3>Interested in this course?</h3>
+      <p>Speak with our mentor team about syllabus depth, weekday/weekend timings and free demo sessions.</p>
+      <ul class="enquire-perks">
+        <li><span style="color:var(--green);font-weight:700;">✓</span> Live hands-on coding &amp; labs</li>
+        <li><span style="color:var(--green);font-weight:700;">✓</span> Mock interviews &amp; resume prep</li>
+        <li><span style="color:var(--green);font-weight:700;">✓</span> Completion certificate</li>
+      </ul>
+      <a class="button full" th:href="@{/contact(course=${course.title})}">Book my slot →</a>
+    </aside>
+  </section>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script src="/js/tree3d.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

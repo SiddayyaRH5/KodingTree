@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <title>Courses | Koding Tree</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">OUR PROGRAMS</span>
+      <h1>Choose a path. <em>Build your future.</em></h1>
+      <p>Explore Koding Tree's industry-focused software development and test automation programs with hands-on projects and placement support.</p>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="filter-bar">
+      <button type="button" class="filter-pill active" data-filter="all">All Programs</button>
+      <button type="button" class="filter-pill" data-filter="fullstack">Full Stack &amp; Gen AI</button>
+      <button type="button" class="filter-pill" data-filter="testing">Automation &amp; QA Testing</button>
+    </div>
+
+    <div class="course-grid">
+      <article class="course-card" th:each="c : ${courses}" th:attr="data-category=${c.title}">
+        <div class="course-top">
+          <span class="course-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-8"/><path d="M12 14c-4.4 0-7-2.8-7-6.2A7 7 0 0 1 19 7.8c0 3.4-2.6 6.2-7 6.2z"/><path d="M12 14l-3-3"/><path d="M12 11l3-3"/></svg>
+          </span>
+          <span class="course-tag">Career Track</span>
+        </div>
+        <h3 th:text="${c.title}"></h3>
+        <p th:text="${c.summary}"></p>
+        <div class="course-meta">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span th:text="${c.duration}"></span>
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span th:text="${c.projects}"></span>
+          </span>
+        </div>
+        <div class="course-actions">
+          <a class="text-link" th:href="@{'/courses/'+${c.slug}}">View syllabus and details →</a>
+          <a class="enroll-btn" th:href="@{/contact#book(course=${c.title})}">Enroll now <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script src="/js/tree3d.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

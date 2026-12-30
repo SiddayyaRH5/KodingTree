@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <title>Placement Highlights | Koding Tree</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">STUDENT SUCCESS</span>
+      <h1>Placement <em>highlights.</em></h1>
+      <p>Students who trained at Koding Tree and moved into roles at product and IT services companies.</p>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="placement-grid">
+      <th:block th:each="p : ${placements}"><th:block th:replace="~{fragments :: placementCard(${p})}"></th:block></th:block>
+    </div>
+    <p class="note" th:if="${#lists.isEmpty(placements)}">Placement highlights will appear here soon.</p>
+  </section>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script src="/js/tree3d.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <title>Edit Course | Koding Tree</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="admin-body">
+  <header class="admin-top">
+    <a class="brand inverse" href="/admin">
+      <img class="brand-logo" src="/img/logo.png" alt="Koding Tree – Software Training &amp; Placement Institute" width="1207" height="295">
+    </a>
+    <a class="button secondary button-sm" href="/admin/courses">← Back to courses</a>
+  </header>
+
+  <main class="admin-single">
+    <form class="form-card" method="post" th:action="@{'/admin/courses/'+${course.id}+'/edit'}" th:object="${course}">
+      <span class="eyebrow" style="margin-bottom:10px;">COURSE EDITOR</span>
+      <h2>Edit course details</h2>
+      <p>Update curriculum modules, duration, and visibility on the public catalog.</p>
+
+      <label>Course title</label>
+      <input th:field="*{title}" required>
+
+      <label>Short description</label>
+      <textarea th:field="*{summary}" rows="3"></textarea>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+        <div>
+          <label>Duration</label>
+          <input th:field="*{duration}">
+        </div>
+        <div>
+          <label>Projects</label>
+          <input th:field="*{projects}">
+        </div>
+        <div>
+          <label>Support</label>
+          <input th:field="*{support}">
+        </div>
+      </div>
+
+      <label>Syllabus (use "Module Name: topic 1; topic 2" per line for structured cards)</label>
+      <textarea th:field="*{syllabus}" rows="14"></textarea>
+
+      <label class="check">
+        <input type="checkbox" th:field="*{active}"> Show this course publicly on the website
+      </label>
+
+      <button class="button full" type="submit">Save course changes</button>
+    </form>
+  </main>
+<script src="/js/site.js"></script>
+</body>
+</html>
