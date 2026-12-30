@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <title>Enquiries | Koding Tree</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="admin-body">
+  <header class="admin-top">
+    <a class="brand inverse" href="/admin">
+      <img class="brand-logo" src="/img/logo.png" alt="Koding Tree – Software Training &amp; Placement Institute" width="1207" height="295">
+    </a>
+    <form th:action="@{/logout}" method="post">
+      <button class="button secondary button-sm" type="submit">Logout</button>
+    </form>
+  </header>
+
+  <main class="admin-wrap">
+    <aside class="admin-nav">
+      <a href="/admin">Overview</a>
+      <a href="/admin/courses">Manage courses</a>
+      <a href="/admin/placements">Placements</a>
+      <a href="/admin/trainers">Trainers &amp; Staff</a>
+      <a class="active" href="/admin/enquiries">Enquiries</a>
+      <a href="/">View website ↗</a>
+    </aside>
+
+    <section class="admin-content">
+      <span class="eyebrow">LEAD MANAGEMENT</span>
+      <h1>Student enquiries</h1>
+      <p style="color:var(--muted);margin-bottom:22px;">Track demo requests and update lead follow-up statuses.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student / Contact</th>
+              <th>Course</th>
+              <th>Message</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="e:${enquiries}">
+              <td>
+                <b th:text="${e.name}"></b><br>
+                <span style="font-size:12px;color:var(--muted);" th:text="${e.phone}"></span><br>
+                <span style="font-size:12px;color:var(--green-dark);" th:text="${e.email}"></span>
+              </td>
+              <td><b style="font-weight:600;" th:text="${e.course}"></b></td>
+              <td style="max-width:240px;font-size:12.5px;color:var(--muted);" th:text="${e.message}"></td>
+              <td style="white-space:nowrap;" th:text="${#temporals.format(e.createdAt,'dd MMM yyyy')}"></td>
+              <td><span class="status-pill" th:classappend="'status-'+${e.status}" th:text="${e.status}"></span></td>
+              <td>
+                <form method="post" th:action="@{'/admin/enquiries/'+${e.id}+'/status'}" style="display:flex;gap:6px;align-items:center;">
+                  <select name="status">
+                    <option value="NEW" th:selected="${e.status=='NEW'}">New</option>
+                    <option value="CONTACTED" th:selected="${e.status=='CONTACTED'}">Contacted</option>
+                    <option value="CLOSED" th:selected="${e.status=='CLOSED'}">Closed</option>
+                  </select>
+                  <button class="button tiny" style="margin:0;" type="submit">Save</button>
+                </form>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(enquiries)}">
+              <td colspan="6" style="text-align:center;color:var(--muted);padding:28px;">No enquiries received yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+<script src="/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <title>Edit trainer | Koding Tree</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="admin-body">
+  <header class="admin-top">
+    <a class="brand inverse" href="/admin">
+      <img class="brand-logo" src="/img/logo.png" alt="Koding Tree – Software Training &amp; Placement Institute" width="1207" height="295">
+    </a>
+    <form th:action="@{/logout}" method="post">
+      <button class="button secondary button-sm" type="submit">Logout</button>
+    </form>
+  </header>
+
+  <main class="admin-wrap">
+    <aside class="admin-nav">
+      <a href="/admin">Overview</a>
+      <a href="/admin/courses">Manage courses</a>
+      <a href="/admin/placements">Placements</a>
+      <a class="active" href="/admin/trainers">Trainers &amp; Staff</a>
+      <a href="/admin/enquiries">Enquiries</a>
+      <a href="/">View website ↗</a>
+    </aside>
+
+    <section class="admin-content">
+      <span class="eyebrow">CONTENT MANAGEMENT</span>
+      <h1>Edit trainer / staff</h1>
+      <div th:if="${error}" class="alert" th:text="${error}"></div>
+
+      <form class="form-card admin-form" th:action="@{'/admin/trainers/'+${t.id}+'/edit'}" method="post" enctype="multipart/form-data">
+        <div class="edit-photo">
+          <img th:if="${t.photoPath != null}" class="placement-photo big" th:src="${t.photoPath}" th:alt="${t.name}">
+          <span th:unless="${t.photoPath != null}" class="placement-photo big initial" th:text="${t.initial}"></span>
+          <div>
+            <label for="photo" style="margin-top:0;">Replace photo (JPG, PNG or WebP, up to 8 MB)</label>
+            <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" data-maxmb="8">
+            <label class="check" th:if="${t.photoPath != null}"><input type="checkbox" name="removePhoto" value="true"> Remove current photo</label>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div><label for="name">Name *</label><input id="name" name="name" th:value="${t.name}" required maxlength="100"></div>
+          <div><label for="role">Role / title</label><input id="role" name="role" th:value="${t.role}" maxlength="100"></div>
+          <div><label for="experience">Experience</label><input id="experience" name="experience" th:value="${t.experience}" maxlength="40"></div>
+          <div><label for="companies">Previous companies / short note</label><input id="companies" name="companies" th:value="${t.companies}" maxlength="200"></div>
+          <div>
+            <label for="category">Show as</label>
+            <select id="category" name="category">
+              <option value="TRAINER" th:selected="${!t.staff}">Trainer (Home page)</option>
+              <option value="STAFF" th:selected="${t.staff}">Staff (About page)</option>
+            </select>
+          </div>
+          <div><label for="sortOrder">Display order (smaller shows first)</label><input id="sortOrder" name="sortOrder" type="number" th:value="${t.sortOrder}"></div>
+        </div>
+        <label class="check"><input type="checkbox" name="active" value="true" th:checked="${t.active}"> Visible on the website</label>
+        <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;">
+          <button class="button" type="submit" style="margin-top:0;">Save changes</button>
+          <a class="button secondary" href="/admin/trainers">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+<script src="/js/site.js"></script>
+<script>
+  document.querySelectorAll('input[type=file][data-maxmb]').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0];
+      if (f && f.size > inp.dataset.maxmb * 1024 * 1024) {
+        alert('That photo is larger than ' + inp.dataset.maxmb + ' MB. Please choose a smaller one.');
+        inp.value = '';
+      }
+    });
+  });
+</script>
+</body>
+</html>

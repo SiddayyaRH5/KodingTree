@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <title>Koding Tree | Software Training Institute in Bangalore</title>
+  <meta name="description" content="Industry-focused Java Full Stack, Python Full Stack, software testing and automation training with practical projects and placement support.">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<main>
+  <!-- HERO -->
+  <div class="hero-wrapper">
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="hero-grid-bg"></div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="hero-grain" aria-hidden="true"></div>
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow">PRACTICAL IT TRAINING · CAREER SUPPORT</span>
+        <h1>Build your career with <em>industry-ready skills.</em></h1>
+        <p class="lead">Launch your IT career with industry-focused training in Selenium, Manual Testing, Java Full Stack and DevOps. Learn through practical projects and expert guidance.</p>
+        <div class="ticker-line">
+          <span class="live"><i></i>Trending</span>
+          <span class="rotator" aria-live="off">
+            <span>Java Full Stack + Gen AI</span>
+            <span>Selenium Automation</span>
+            <span>Playwright with AI</span>
+            <span>Python Full Stack + Gen AI</span>
+            <span>Data Science with AIML</span>
+            <span>Data Analytics</span>
+          </span>
+        </div>
+        <div class="actions">
+          <a class="button" href="/contact#book">Book a Free Demo →</a>
+          <a class="button secondary" href="/courses">Explore Courses</a>
+        </div>
+        <div class="hero-points">
+          <span class="hero-point">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Real-time industry projects
+          </span>
+          <span class="hero-point">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Placement assistance
+          </span>
+          <span class="hero-point">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Experienced trainers
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-glow"></div>
+        <canvas id="heroTree" class="tree-canvas" data-tree="hero" role="img" aria-label="Interactive 3D tree styled like the Koding Tree logo: roots labelled real-time projects, resume building, weekly industry experts and training from scratch grow into branches and leaves labelled with the courses you can learn" title="Drag to rotate · double-click to regrow"></canvas>
+
+        <div class="term-card" aria-hidden="true">
+          <div class="term-head"><span></span><span></span><span></span><em>grow.sh</em></div>
+          <div class="term-body">
+            <span class="t" style="--i:0"><span class="dim">$</span> tree grow --career</span>
+            <span class="t ok" style="--i:1">✓ roots · real-time projects &amp; resume building</span>
+            <span class="t ok" style="--i:2">✓ trunk · real-time projects</span>
+            <span class="t ok" style="--i:3">✓ leaves · job offers</span>
+          </div>
+        </div>
+
+        <div class="floating-badge bottom-left">
+          <div class="badge-icon">✦</div>
+          <div class="badge-info">
+            <b>100% Placement Support</b>
+            <small>Any Year Passout &amp; Any Degree</small>
+          </div>
+        </div>
+        <span class="drag-hint" aria-hidden="true">⟲ Drag to rotate</span>
+      </div>
+    </section>
+    <span class="scroll-cue" aria-hidden="true"></span>
+  </div>
+
+  <!-- COMPANY MARQUEE -->
+  <section class="marquee-sec" aria-label="Companies featured in placement highlights" th:if="${!#lists.isEmpty(companies)}">
+    <div class="marquee-label">Placement highlights feature roles at</div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span th:each="c : ${companies}" th:text="${c}"></span>
+      </div>
+      <div class="marquee-track">
+        <span th:each="c : ${companies}" th:text="${c}"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="container stat-grid">
+      <div class="stat-item"><b>16,000+</b><small>Students trained and placed*</small></div>
+      <div class="stat-item"><b>2500+</b><small>Hiring partners*</small></div>
+      <div class="stat-item"><b>16+</b><small>Industry courses*</small></div>
+      <div class="stat-item"><b>100%</b><small>Placement assistance*</small></div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="section container reveal">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">EXPLORE OUR PROGRAMS</span>
+        <h2>Programs designed for <em>your success.</em></h2>
+      </div>
+      <p>Industry-aligned learning paths with practical projects, code reviews and structured career preparation.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button type="button" class="filter-pill active" data-filter="all">All Programs</button>
+      <button type="button" class="filter-pill" data-filter="fullstack">Full Stack &amp; Gen AI</button>
+      <button type="button" class="filter-pill" data-filter="testing">Automation &amp; QA Testing</button>
+    </div>
+
+    <div class="course-grid">
+      <article class="course-card" th:each="c : ${courses}" th:attr="data-category=${c.title}">
+        <div class="course-top">
+          <span class="course-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-8"/><path d="M12 14c-4.4 0-7-2.8-7-6.2A7 7 0 0 1 19 7.8c0 3.4-2.6 6.2-7 6.2z"/><path d="M12 14l-3-3"/><path d="M12 11l3-3"/></svg>
+          </span>
+          <span class="course-tag">Career Track</span>
+        </div>
+        <h3 th:text="${c.title}"></h3>
+        <p th:text="${c.summary}"></p>
+        <div class="course-meta">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span th:text="${c.duration}"></span>
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span th:text="${c.projects}"></span>
+          </span>
+        </div>
+        <div class="course-actions">
+          <a class="text-link" th:href="@{'/courses/'+${c.slug}}">View syllabus &amp; details →</a>
+          <a class="enroll-btn" th:href="@{/contact#book(course=${c.title})}">Enroll now <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+    <div class="center">
+      <a class="button secondary" href="/courses">View all programs →</a>
+    </div>
+  </section>
+
+  <!-- WHY KODING TREE -->
+  <section class="section section-alt reveal">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">WHY KODING TREE</span>
+          <h2>More than training. <em>A career partner.</em></h2>
+        </div>
+        <p>Practical learning, personal guidance and structured interview preparation from day one.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-num">01</span>
+          <h3>Real-time projects</h3>
+          <p>Build practical experience through end-to-end project-based learning modeled on real enterprise sprints.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">02</span>
+          <h3>Experienced trainers</h3>
+          <p>Learn directly from practicing software engineers and automation architects with deep industry backgrounds.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">03</span>
+          <h3>Interview preparation</h3>
+          <p>Dedicated resume workshops, 1-on-1 mock technical interviews and problem-solving practice sessions.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">04</span>
+          <h3>Placement assistance</h3>
+          <p>Continuous guidance connecting you with relevant hiring drives, referrals and interview workflows.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">05</span>
+          <h3>Personal mentoring</h3>
+          <p>Direct code review and quick doubt resolution from your trainer in every session.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">06</span>
+          <h3>Industry certificate</h3>
+          <p>Course completion certification validating hands-on implementation across core frameworks and tools.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROW YOUR CAREER: scroll-driven 3D tree -->
+  <section class="section journey grow-sec">
+    <div class="container grow-layout">
+      <div class="grow-stage">
+        <canvas class="tree-canvas" data-tree="grow" role="img" aria-label="A 3D tree that grows as you scroll through the learning path"></canvas>
+        <div class="grow-meter">
+          <div class="grow-meta"><b>Stage 01 / 05</b><span>Learn the core</span></div>
+          <div class="grow-bar"><i></i></div>
+        </div>
+      </div>
+      <div class="grow-steps">
+        <div class="grow-head">
+          <span class="eyebrow">YOUR PATH</span>
+          <h2>Watch your career <em>take root and grow.</em></h2>
+          <p>Scroll to grow the tree. Every stage of the programme adds a new layer, from fundamentals to your first offer.</p>
+        </div>
+        <ol class="gsteps">
+          <li class="gstep" data-title="Daily presentations &amp; mocks">
+            <span class="gnum">01</span>
+            <div><h3>Roots · Daily practice</h3><p>Daily presentations, mock interviews and weekly assessments build the habits and fundamentals everything else grows from.</p></div>
+          </li>
+          <li class="gstep" data-title="Build real projects">
+            <span class="gnum">02</span>
+            <div><h3>Trunk · Build real projects</h3><p>Work through end-to-end, real-time project scenarios.</p></div>
+          </li>
+          <li class="gstep" data-title="Get code reviewed">
+            <span class="gnum">03</span>
+            <div><h3>Branches · Get code reviewed</h3><p>Direct feedback and quick doubt resolution from your trainer.</p></div>
+          </li>
+          <li class="gstep" data-title="Interview ready">
+            <span class="gnum">04</span>
+            <div><h3>Canopy · Interview ready</h3><p>Resume workshops and 1-on-1 technical rounds turn practice into confidence.</p></div>
+          </li>
+          <li class="gstep" data-title="Placement support">
+            <span class="gnum">05</span>
+            <div><h3>Leaves · Placement support</h3><p>Guidance through hiring drives, referrals and interview workflows.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACEMENT HIGHLIGHTS -->
+  <section class="section container reveal">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">STUDENT SUCCESS</span>
+        <h2>Placement <em>highlights.</em></h2>
+      </div>
+      <p>Recent students placed after training at Koding Tree.</p>
+    </div>
+    <div class="placement-grid">
+      <th:block th:each="p : ${placements}"><th:block th:replace="~{fragments :: placementCard(${p})}"></th:block></th:block>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:24px;">
+      <p class="note" style="margin:0;">*Placement examples and figures are reproduced from the public website and are not independently verified.</p>
+      <a class="text-link" href="/placements">See all placement highlights →</a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container cta-in">
+      <div>
+        <span class="eyebrow">TAKE THE FIRST STEP</span>
+        <h2>Not sure which course is right for you?</h2>
+        <p>Talk to our academic counselors for syllabus breakdowns, batch schedules and free demo sessions.</p>
+      </div>
+      <a class="button" href="/contact">Get Free Career Guidance →</a>
+    </div>
+  </section>
+
+  
+
+  <!-- TESTIMONIAL BAND -->
+  <section class="testimonial-band">
+    <div class="container">
+      <span class="eyebrow" style="background:rgba(255,255,255,0.1);color:#86EFAC;border-color:rgba(134,239,172,0.3);">STUDENT EXPERIENCES</span>
+      <h2 style="margin-top:18px;">Learning  journeys  that <em>build confidence.</em></h2>
+      <p>Student review excerpts are available on the current Koding Tree homepage. We will add the full approved review text and images after confirmation.</p>
+      <div style="margin-top:28px;">
+        <a class="button ghost-light" href="/contact#book">Attend a Live Demo Class →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT / CONTACT -->
+  <section class="section container">
+    <div class="section-head" style="margin-bottom:16px;">
+      <div>
+        <span class="eyebrow">VISIT OR CONTACT US</span>
+        <h2>Let's plan your <em>next step.</em></h2>
+      </div>
+      <a class="button" href="/contact">Contact Koding Tree →</a>
+    </div>
+    <p style="color:var(--muted);font-size:15px;">#115/48, 2nd Floor, E End C Main Road, Phase 3, Jayanagar 9th Block, Bengaluru – 560069 · <a href="tel:+919481160201" style="color:var(--navy);font-weight:600;">+91 94811 60201</a> · <a href="mailto:info@kodingtree.com" style="color:var(--green-dark);font-weight:600;">info@kodingtree.com</a></p>
+  </section>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script src="/js/tree3d.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <title>Trainers &amp; Staff | Koding Tree</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="admin-body">
+  <header class="admin-top">
+    <a class="brand inverse" href="/admin">
+      <img class="brand-logo" src="/img/logo.png" alt="Koding Tree – Software Training &amp; Placement Institute" width="1207" height="295">
+    </a>
+    <form th:action="@{/logout}" method="post">
+      <button class="button secondary button-sm" type="submit">Logout</button>
+    </form>
+  </header>
+
+  <main class="admin-wrap">
+    <aside class="admin-nav">
+      <a href="/admin">Overview</a>
+      <a href="/admin/courses">Manage courses</a>
+      <a href="/admin/placements">Placements</a>
+      <a class="active" href="/admin/trainers">Trainers &amp; Staff</a>
+      <a href="/admin/enquiries">Enquiries</a>
+      <a href="/">View website ↗</a>
+    </aside>
+
+    <section class="admin-content">
+      <span class="eyebrow">CONTENT MANAGEMENT</span>
+      <h1>Trainers &amp; Staff</h1>
+      <p style="color:var(--muted);margin-bottom:22px;">Add the people students should see. <b>Trainers</b> appear in the "Expert Faculty" section on the Home page. <b>Staff</b> appear in "Our team" on the About page.</p>
+
+      <div th:if="${ok}" class="success" th:text="'✓ ' + ${ok}"></div>
+      <div th:if="${error}" class="alert" th:text="${error}"></div>
+
+      <form class="form-card admin-form" th:action="@{/admin/trainers}" method="post" enctype="multipart/form-data">
+        <h2>Add a trainer or staff member</h2>
+        <div class="form-grid">
+          <div><label for="name">Name *</label><input id="name" name="name" required maxlength="100" placeholder="e.g. Ms. Priya"></div>
+          <div><label for="role">Role / title</label><input id="role" name="role" maxlength="100" placeholder="e.g. Python Full Stack Trainer"></div>
+          <div><label for="experience">Experience</label><input id="experience" name="experience" maxlength="40" placeholder="e.g. 5+ Yrs"></div>
+          <div><label for="companies">Previous companies / short note</label><input id="companies" name="companies" maxlength="200" placeholder="e.g. Infosys · Accenture"></div>
+        </div>
+        <label for="category">Show as</label>
+        <select id="category" name="category">
+          <option value="TRAINER">Trainer (Home page faculty section)</option>
+          <option value="STAFF">Staff (About page, "Our team")</option>
+        </select>
+        <label for="photo">Photo (JPG, PNG or WebP, up to 8 MB; portrait works best)</label>
+        <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" data-maxmb="8">
+        <button class="button" type="submit">Add to website</button>
+      </form>
+
+      <div class="table-wrap" style="margin-top:28px;">
+        <table>
+          <thead>
+            <tr><th>Photo</th><th>Name</th><th>Role</th><th>Shown as</th><th>Order</th><th>Visibility</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr th:each="t : ${trainers}">
+              <td>
+                <img th:if="${t.photoPath != null}" class="placement-photo small" th:src="${t.photoPath}" th:alt="${t.name}">
+                <span th:unless="${t.photoPath != null}" class="placement-photo small initial" th:text="${t.initial}"></span>
+              </td>
+              <td><b th:text="${t.name}"></b><br><small style="color:var(--muted);" th:text="${t.companies}"></small></td>
+              <td th:text="${t.headline}"></td>
+              <td th:text="${t.staff ? 'Staff' : 'Trainer'}"></td>
+              <td th:text="${t.sortOrder}"></td>
+              <td><span class="status-pill" th:classappend="${t.active ? 'status-CLOSED' : 'status-NEW'}" th:text="${t.active ? 'PUBLIC' : 'HIDDEN'}"></span></td>
+              <td class="row-actions">
+                <a class="text-link" th:href="@{'/admin/trainers/'+${t.id}+'/edit'}">Edit</a>
+                <form th:action="@{'/admin/trainers/'+${t.id}+'/delete'}" method="post" onsubmit="return confirm('Remove this person from the website?');">
+                  <button class="link-danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(trainers)}"><td colspan="7" style="color:var(--muted);">Nobody added yet. Add the first person above.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+<script src="/js/site.js"></script>
+<script>
+  document.querySelectorAll('input[type=file][data-maxmb]').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0];
+      if (f && f.size > inp.dataset.maxmb * 1024 * 1024) {
+        alert('That photo is larger than ' + inp.dataset.maxmb + ' MB. Please choose a smaller one.');
+        inp.value = '';
+      }
+    });
+  });
+</script>
+</body>
+</html>

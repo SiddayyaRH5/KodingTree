@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <title>Admin Console Login | Koding Tree</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="login-page">
+  <form class="form-card login-card" style="border-top:4px solid #d97706;" th:action="@{/admin-login}" method="post">
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/img/logo.png" alt="Koding Tree – Software Training &amp; Placement Institute" width="1207" height="295">
+    </a>
+    <span style="display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:#fef3c7;color:#92400e;padding:3px 10px;border-radius:999px;margin-bottom:8px;">Internal Portal</span>
+    <h2>Admin Console Sign In</h2>
+    <p>Manage courses, trainers, placements, and student enquiries.</p>
+
+    <div class="error" style="background:#FEE2E2;padding:10px 12px;border-radius:8px;margin-bottom:8px;" th:if="${param.error}">Invalid admin username or password.</div>
+
+    <label for="usernameInput">Admin Username</label>
+    <input id="usernameInput" name="username" placeholder="Enter admin username" required>
+    <label for="passwordInput">Password</label>
+    <input id="passwordInput" name="password" type="password" placeholder="••••••••" required>
+    <button class="button full" style="background:#1e293b;" type="submit">Sign in to Admin Dashboard →</button>
+
+    <div class="login-hint">
+      Admin login uses <b>app.admin.username</b> / <b>app.admin.password</b>
+    </div>
+
+    <div style="margin-top:16px;text-align:center;">
+      <a class="text-link" href="/">← Back to public website</a>
+    </div>
+  </form>
+<script src="/js/site.js"></script>
+</body>
+</html>
