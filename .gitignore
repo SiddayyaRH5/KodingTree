@@ -1,3 +1,9 @@
-data/
-uploads/
+# Local database and uploaded files
+portable-data/
+
+# Maven build output
 target/
+
+# Environment variables
+.env
+.env.*
