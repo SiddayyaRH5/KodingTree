@@ -196,6 +196,18 @@
     </div>
   </section>
 
+  <!-- EXPERT FACULTY -->
+  <section class="section container reveal" th:if="${!#lists.isEmpty(trainers)}">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">MEET YOUR MENTORS</span>
+        <h2>Learn from our <em>Expert Faculty.</em></h2>
+      </div>
+      <p>Get practical guidance from experienced trainers who bring real-world industry knowledge into every learning session.</p>
+    </div>
+    <div th:replace="~{fragments :: faculty(${trainers})}"></div>
+  </section>
+
   <!-- GROW YOUR CAREER: scroll-driven 3D tree -->
   <section class="section journey grow-sec">
     <div class="container grow-layout">
